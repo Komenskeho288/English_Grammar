@@ -28,11 +28,11 @@ function saveSel(){store.set('bts-sel-'+level,JSON.stringify([...chosen]))}
 function drawSetup(){
  $('lv').innerHTML=Object.keys(LV).map(k=>{const n=LV[k].reduce((a,s)=>a+s.s.length,0);return '<button aria-pressed="'+(k===level)+'" data-k="'+k+'">'+k+'<small>'+LV[k].length+(LV[k].length===1?' set · ':' sets · ')+N[k]+' options</small></button>'}).join('');
  $('vGram').setAttribute('aria-pressed',view==='gram');$('vBook').setAttribute('aria-pressed',view==='book');
- const sets=LV[level],row=st=>'<label class="set"><input type="checkbox" data-id="'+esc(st.id)+'"'+(chosen.has(st.id)?' checked':'')+'><span class="num">'+esc(num(st.id))+'</span><span>'+esc(st.title)+'<small>'+st.s.length+' sentences'+(view==='gram'&&st.course?' · '+esc(st.course):'')+'</small></span></label>';
- if(view==='gram')$('sets').innerHTML=sets.map(row).join('');
+ const sets=LV[level],row=st=>'<label class="set"><input type="checkbox" data-id="'+esc(st.id)+'"'+(chosen.has(st.id)?' checked':'')+'><span class="num">'+esc(num(st.id))+'</span><span>'+esc(st.title)+(st.s.length!==30?'<small>'+st.s.length+' sentences</small>':'')+'</span></label>';
+ $('sets').classList.toggle('book',view==='book');if(view==='gram')$('sets').innerHTML=sets.map(row).join('');
  else{const g=new Map();for(const st of sets){const c=st.course||'Extra practice';if(!g.has(c))g.set(c,[]);g.get(c).push(st)}
   const key=c=>c==='Extra practice'?'zzz':c.replace('Introduction','Unit 0');
-  $('sets').innerHTML=[...g].sort((x,y)=>key(x[0]).localeCompare(key(y[0]),'en',{numeric:true})).map(([c,a])=>'<div class="grp"><span>'+esc(c)+'</span><button data-grp="'+esc(c)+'">Only this</button></div>'+a.map(row).join('')).join('')}
+  $('sets').innerHTML=[...g].sort((x,y)=>key(x[0]).localeCompare(key(y[0]),'en',{numeric:true})).map(([c,a])=>'<div class="blk"><div class="grp"><span>'+esc(c)+'</span><button data-grp="'+esc(c)+'">Only this</button></div>'+a.map(row).join('')+'</div>').join('')}
  const p=pool().length;$('nset').max=Math.max(1,p);$('nset').value=Math.min(want,p);$('nset').disabled=!p;showN();
  $('selinfo').textContent=chosen.size+' of '+sets.length+' sets chosen · '+p+' sentences';
  $('go').disabled=!p;$('tset').value=limit;$('tsetv').textContent=limit+' s';
