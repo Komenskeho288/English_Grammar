@@ -1,6 +1,6 @@
 
 {
-const N={A1:4,A2:6,B1:4,B2:4};
+const N={A1:4,A2:4,B1:4,B2:4};
 BTS.learnWords(document.getElementById('words').textContent);const LV={};for(const k in N)LV[k]=BTS.parseText(document.getElementById('set-'+k.toLowerCase()).textContent);
 BTS.learn(Object.values(LV).flat());
 const $=id=>document.getElementById(id);

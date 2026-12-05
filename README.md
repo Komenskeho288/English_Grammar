@@ -12,7 +12,7 @@ All sentences are in four plain text files in the `sets` folder:
 | File | Level | Options per box |
 |---|---|---|
 | `sets/a1.txt` | A1 | 4 |
-| `sets/a2.txt` | A2 | 6 |
+| `sets/a2.txt` | A2 | 4 |
 | `sets/b1.txt` | B1 | 4 |
 | `sets/b2.txt` | B2 | 4 |
 
