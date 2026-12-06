@@ -105,8 +105,6 @@ ol.rev .en{font-weight:500}ol.rev .cz2{color:var(--mute);font-size:14px;display:
 .sets .blk{border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
 .sets .blk .set{border:0;border-top:1px solid var(--line);border-radius:0}
 .sets .grp{position:static}
-.sets.book{display:block;columns:3 280px;column-gap:10px}
-.sets.book .blk{break-inside:avoid;margin-bottom:10px;display:block}
 </style>
 <script src="https://komenskeho288.github.io/tabs.js" defer></script>
 </head>
@@ -118,8 +116,7 @@ ol.rev .en{font-weight:500}ol.rev .cz2{color:var(--mute);font-size:14px;display:
  <section class="card" id="setup">
   <label>Level</label>
   <div class="lv" id="lv"></div>
-  <div class="row between"><label>Grammar</label>
-   <div class="tabs" role="group" aria-label="Show sets"><button id="vGram" aria-pressed="true">By grammar</button><button id="vBook" aria-pressed="false">By textbook</button></div></div>
+  <label>Grammar</label>
   <div class="sets" id="sets"></div>
   <div class="selrow"><span id="selinfo"></span><span class="row"><button id="all">Whole level</button><button id="none">Clear</button></span></div>
   <div class="row between"><label for="nset">How many sentences?</label><span class="big" id="nsetv">10</span></div>

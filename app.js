@@ -19,7 +19,7 @@ const FB={word:['Correct!','Yes!','Right!','Good!','Nice!',"That's it!"],
 const num=id=>id.replace(/^[A-Z]\d-0?/,'');
 
 let level=store.get('bts-level');if(!LV[level])level='A1';
-let view=store.get('bts-view')||'gram',limit=+(store.get('bts-time')||60),want=+(store.get('bts-count')||10);
+let limit=+(store.get('bts-time')||60),want=+(store.get('bts-count')||10);
 let chosen=new Set(JSON.parse(store.get('bts-sel-'+level)||'null')||LV[level].map(s=>s.id));
 let list=[],idx=0,state=[],active=-1,elapsed=0,tick=null,paused=false,firstTry=0,totalWords=0,inTime=0,log=[],over=false;
 
@@ -27,12 +27,10 @@ function pool(){return LV[level].filter(s=>chosen.has(s.id)).flatMap(st=>st.s.ma
 function saveSel(){store.set('bts-sel-'+level,JSON.stringify([...chosen]))}
 function drawSetup(){
  $('lv').innerHTML=Object.keys(LV).map(k=>{const n=LV[k].reduce((a,s)=>a+s.s.length,0);return '<button aria-pressed="'+(k===level)+'" data-k="'+k+'">'+k+'<small>'+LV[k].length+(LV[k].length===1?' set · ':' sets · ')+N[k]+' options</small></button>'}).join('');
- $('vGram').setAttribute('aria-pressed',view==='gram');$('vBook').setAttribute('aria-pressed',view==='book');
- const sets=LV[level],row=st=>'<label class="set"><input type="checkbox" data-id="'+esc(st.id)+'"'+(chosen.has(st.id)?' checked':'')+'><span class="num">'+esc(num(st.id))+'</span><span>'+esc(st.title)+(st.s.length!==30?'<small>'+st.s.length+' sentences</small>':'')+'</span></label>';
- $('sets').classList.toggle('book',view==='book');if(view==='gram')$('sets').innerHTML=sets.map(row).join('');
- else{const g=new Map();for(const st of sets){const c=st.course||'Extra practice';if(!g.has(c))g.set(c,[]);g.get(c).push(st)}
-  const key=c=>c==='Extra practice'?'zzz':c.replace('Introduction','Unit 0');
-  $('sets').innerHTML=[...g].sort((x,y)=>key(x[0]).localeCompare(key(y[0]),'en',{numeric:true})).map(([c,a])=>'<div class="blk"><div class="grp"><span>'+esc(c)+'</span><button data-grp="'+esc(c)+'">Only this</button></div>'+a.map(row).join('')+'</div>').join('')}
+ const uk=st=>{const m=/Level (\d+), Unit (\d+)/.exec(st.course||'');return m?(+m[1])*100+(+m[2]):9999};
+ const sets=LV[level].map((st,i)=>({st,i})).sort((x,y)=>uk(x.st)-uk(y.st)||x.i-y.i).map(x=>x.st);
+ const row=(st,i)=>'<label class="set"><input type="checkbox" data-id="'+esc(st.id)+'"'+(chosen.has(st.id)?' checked':'')+'><span class="num">'+(i+1)+'</span><span>'+esc(st.title)+(st.s.length!==30?'<small>'+st.s.length+' sentences</small>':'')+'</span></label>';
+ $('sets').innerHTML=sets.map(row).join('');
  const p=pool().length;$('nset').max=Math.max(1,p);$('nset').value=Math.min(want,p);$('nset').disabled=!p;showN();
  $('selinfo').textContent=chosen.size+' of '+sets.length+' sets chosen · '+p+' sentences';
  $('go').disabled=!p;$('tset').value=limit;$('tsetv').textContent=limit+' s';
@@ -40,8 +38,6 @@ function drawSetup(){
 function showSetup(){$('setup').hidden=false;$('play').hidden=true;$('done').hidden=true;drawSetup()}
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=b.dataset.k;store.set('bts-level',level);
  chosen=new Set(JSON.parse(store.get('bts-sel-'+level)||'null')||LV[level].map(s=>s.id));drawSetup()});
-$('vGram').addEventListener('click',()=>{view='gram';store.set('bts-view',view);drawSetup()});
-$('vBook').addEventListener('click',()=>{view='book';store.set('bts-view',view);drawSetup()});
 $('sets').addEventListener('change',e=>{const c=e.target.closest('input');if(!c)return;c.checked?chosen.add(c.dataset.id):chosen.delete(c.dataset.id);saveSel();drawSetup()});
 $('sets').addEventListener('click',e=>{const b=e.target.closest('button[data-grp]');if(!b)return;e.preventDefault();
  chosen=new Set(LV[level].filter(s=>(s.course||'Extra practice')===b.dataset.grp).map(s=>s.id));saveSel();drawSetup()});
@@ -58,7 +54,7 @@ $('go').addEventListener('click',start);$('again').addEventListener('click',star
 function load(){const s=list[idx];
  state=s.toks.map((w,i)=>{if(w.p)return{st:'p'};const wr=BTS.wrongFor(s.toks,i,N[level],shuffle);return wr.length?{st:'empty',opts:shuffle([w.ok,...wr])}:{st:'given'}});
  active=-1;elapsed=0;over=false;setPause(false);
- $('count').textContent='Sentence '+(idx+1)+' of '+list.length;$('setname').textContent=num(s.set.id)+' · '+s.set.title;$('cz').textContent=s.cz;
+ $('count').textContent='Sentence '+(idx+1)+' of '+list.length;$('setname').textContent=s.set.title;$('cz').textContent=s.cz;
  $('msg').textContent='';$('msg').className='msg';$('next').hidden=true;$('hint').hidden=false;
  $('opts').innerHTML='';drawTime();clearInterval(tick);tick=setInterval(step,250);
  const f=state.findIndex(x=>x.st==='empty');if(f<0)finish(true);else choose(f)}
@@ -85,7 +81,7 @@ function finish(byPlayer){over=true;clearInterval(tick);active=-1;setPause(false
  if(!byPlayer){state.forEach(x=>{if(x.st==='empty'){x.st='miss';totalWords++}});$('msg').textContent=PICK(FB.time);$('msg').className='msg bad'}
  else{inTime++;const b=state.filter(x=>x.opts),r=b.filter(x=>x.st==='ok').length/b.length;
   $('msg').textContent=PICK(r===1?FB.perfect:r>=.5?FB.good:FB.low);$('msg').className='msg '+(r>=.5?'ok':'bad')}
- const s=list[idx];log.push({cz:s.cz,en:sent(s),set:num(s.set.id),ok:state.filter(x=>x.st==='ok').length,n:state.filter(x=>x.opts).length,intime:byPlayer});
+ const s=list[idx];log.push({cz:s.cz,en:sent(s),set:s.set.title,ok:state.filter(x=>x.st==='ok').length,n:state.filter(x=>x.opts).length,intime:byPlayer});
  renderStrip();$('opts').innerHTML='';$('hint').hidden=true;$('next').hidden=false;
  $('next').textContent=idx===list.length-1?'See my result':'Next sentence';$('next').focus()}
 $('next').addEventListener('click',()=>{idx++;if(idx<list.length)load();else results()});
@@ -97,6 +93,6 @@ function results(){clearInterval(tick);$('play').hidden=true;$('done').hidden=fa
  const pct=totalWords?Math.round(firstTry/totalWords*100):0,b=+(store.get('bts-best-'+level)||0);if(pct>b)store.set('bts-best-'+level,pct);
  $('pct').textContent=level+' · '+pct+'%'+(pct>b&&b?' · new best!':'');$('stats').insertAdjacentHTML('beforebegin','');document.querySelector('#done .hint').textContent=FB.end.find(x=>pct>=x[0])[1];
  $('stats').innerHTML='<div class="stat"><b>'+firstTry+' / '+totalWords+'</b>words right first time</div><div class="stat"><b>'+inTime+' / '+list.length+'</b>sentences finished in time</div><div class="stat"><b>'+limit+' s</b>time per sentence</div>';
- $('rev').innerHTML=log.map(l=>'<li><span class="en">'+esc(l.en)+'</span><span class="tag '+(l.ok===l.n?'t':'f')+'">'+l.ok+'/'+l.n+'</span>'+(l.intime?'':'<span class="tag f">time up</span>')+'<span class="cz2">'+esc(l.cz)+' · set '+esc(l.set)+'</span></li>').join('')}
+ $('rev').innerHTML=log.map(l=>'<li><span class="en">'+esc(l.en)+'</span><span class="tag '+(l.ok===l.n?'t':'f')+'">'+l.ok+'/'+l.n+'</span>'+(l.intime?'':'<span class="tag f">time up</span>')+'<span class="cz2">'+esc(l.cz)+' · '+esc(l.set)+'</span></li>').join('')}
 showSetup();
 }
