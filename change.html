@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See the change · Grammar</title>
+<style>
+:root{--ink:#1c2340;--mute:#5b6478;--line:#dfe3ec;--blue:#2f6fdb;--blueSoft:#e8f0fe;--bg:#f4f6fb;--verb:#e8f0fe;--verbInk:#1d4fb8;--time:#fff1d6;--timeInk:#a35a00;--new:#ffe36e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+nav.sub{display:flex;gap:6px;margin-bottom:14px}
+nav.sub a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);font-weight:700;font-size:15px}
+nav.sub a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h1{margin:0 0 4px;font-size:30px}
+.lead{margin:0 0 18px;color:var(--mute);font-size:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.grp{margin-bottom:14px}
+.grp>label{display:block;font-weight:800;font-size:14px;color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:16px;font-weight:700;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+.chips button small{font-weight:600;color:var(--mute);font-size:12px;display:block;line-height:1.1}
+.chips button:disabled{opacity:.35;cursor:not-allowed}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button[aria-pressed=true] small{color:#dce7ff}
+#time button{border-left:5px solid var(--c)}
+#time button[aria-pressed=true]{background:var(--c);border-color:var(--c)}
+#time button[aria-pressed=true] small{color:#fff3df}
+.stage{margin-top:6px;background:var(--blueSoft);border-radius:14px;padding:18px 16px;text-align:center}
+#sent{font-size:clamp(24px,4.6vw,36px);font-weight:800;line-height:1.5;min-height:1.5em}
+#sent span{display:inline-block;padding:0 4px;border-radius:8px;margin:2px 3px}
+#sent .v{background:#fff;color:var(--tc);box-shadow:inset 0 -3px 0 var(--tc)}
+#sent .t{background:#fff;color:var(--tc);opacity:.85;font-style:italic}
+#sent .n{animation:pop .7s ease}
+@keyframes pop{0%{background:var(--new);transform:scale(1.18)}100%{transform:none}}
+#before{margin-top:8px;color:var(--mute);font-size:16px;min-height:1.3em}
+#before s{text-decoration:none;opacity:.8}
+#chg{margin-top:6px;font-size:15px;color:var(--ink);min-height:1.3em}
+#chg b{background:var(--new);padding:0 4px;border-radius:5px}
+.mean{margin-top:14px;text-align:left;background:color-mix(in srgb,var(--tc) 9%,#fff);border:2px solid var(--tc);border-left-width:10px;border-radius:14px;padding:14px 18px}
+.mean .tn{display:block;color:var(--tc);font-weight:900;font-size:clamp(24px,4vw,30px);line-height:1.15;margin-bottom:6px;text-transform:uppercase;letter-spacing:.02em}
+.mean p{margin:0;font-size:clamp(19px,2.6vw,22px);line-height:1.4;font-weight:700}
+.mean p+p{margin-top:6px;color:var(--mute);font-size:16px;font-weight:600}
+.lvt{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:-4px 0 16px}
+.lvt button{font:inherit;font-weight:800;font-size:18px;padding:8px 22px;border:2px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;background:none;color:var(--mute);cursor:pointer;margin-bottom:-2px}
+.lvt button[aria-selected=true]{background:#fff;border-color:var(--line);color:var(--blue)}
+#time{display:block}
+.trow{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.trow .tl{flex:none;width:190px;font-weight:800;font-size:13px;color:var(--c);text-transform:uppercase;letter-spacing:.02em}
+.trow .chips{flex:1}
+#time button{position:relative}
+.nw{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:10px;line-height:15px;font-weight:800;background:#ffe36e;color:#5a4500;border-radius:6px;padding:0 5px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+@media (max-width:600px){.trow{display:block}.trow .tl{display:block;width:auto;margin:6px 0 4px}}
+.row2{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.opt{font-size:15px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--blue)}
+footer{margin-top:22px;font-size:13px;color:var(--mute)}
+
+.g-verb{margin:16px 0 0}
+@media (min-width:1000px){
+ .wrap{max-width:1280px;padding:12px 20px 16px}
+ header.top{display:flex;align-items:center;gap:22px;margin-bottom:10px}
+ header.top nav.sub{margin:0;order:2;margin-left:auto}
+ header.top h1{font-size:26px;display:inline;margin-right:12px}
+ header.top .lead{display:inline;margin:0;font-size:15px}
+ .card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"lvt who" "time mode" "time stage" "time mean" "time verb";grid-template-rows:auto auto auto auto 1fr;column-gap:26px;align-content:start;padding:12px 18px 16px}
+ .lvt{grid-area:lvt;margin:0 0 10px}.g-who{grid-area:who;margin-bottom:8px}.g-time{grid-area:time;margin:0}
+ .row2{grid-area:mode;margin-bottom:8px}.stage{grid-area:stage;margin:0}.mean{grid-area:mean;margin-top:10px}.g-verb{grid-area:verb;margin:10px 0 0}
+ .grp{margin-bottom:8px}.grp>label{margin-bottom:4px;font-size:13px}
+ .chips{gap:5px}.chips button{font-size:15px;padding:4px 11px;min-height:31px;border-radius:9px;line-height:1.2}
+ .trow{margin-bottom:5px;gap:8px}.trow:first-of-type{margin-top:4px}.trow .tl{width:150px;font-size:12px}
+ .lvt button{padding:5px 20px;font-size:17px}
+ .stage{padding:12px 12px}#sent{font-size:clamp(22px,2.4vw,32px)}#sent.long{font-size:clamp(19px,1.9vw,25px)}#before{margin-top:4px;font-size:15px}
+ .mean{padding:10px 16px}.mean .tn{font-size:24px}.mean p{font-size:19px}.mean p+p{font-size:15px}
+ footer{display:none}
+}
+@media (prefers-reduced-motion:reduce){#sent .n{animation:none;background:var(--new)}}
+</style>
+<script src="https://komenskeho288.github.io/tabs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><nav class="sub"><a href="./">Build the Sentence</a><a class="on" href="change.html">See the change</a></nav>
+<div><h1>See the change</h1><p class="lead">Change one thing and watch what happens to the verb.</p></div></header>
+<div class="card">
+ <div class="lvt" id="lvt" role="tablist"></div>
+ <div class="grp g-who"><label>Who?</label><div class="chips" id="who"></div></div>
+ <div class="grp g-time"><label>When?</label><div class="chips" id="time"></div></div>
+ <div class="row2">
+  <div class="grp" style="margin-bottom:0"><label>Sentence</label><div class="chips" id="mode"></div></div>
+  <label class="opt"><input type="checkbox" id="short"> Short forms (don't, isn't, I'm)</label>
+ </div>
+ <div class="stage">
+  <div id="sent" aria-live="polite"></div>
+  
+  
+ </div>
+ <div class="mean"><span class="tn" id="tn"></span><p id="m1"></p><p id="m2"></p></div>
+ <div class="grp g-verb" id="gverb"><label>Verb</label><div class="chips" id="verb"></div></div>
+ <div class="grp g-verb" id="gstory" hidden><label>What happens next?</label><div class="chips" id="ends"></div></div>
+</div>
+<footer>Tip: change only one thing at a time. The yellow words are the ones that changed.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const WHO=['I','you','he','she','it','we','they'];
+const POSS={I:'my',you:'your',he:'his',she:'her',it:'its',we:'our',they:'their'};
+// verb: base, -s, -ing, past, past participle, object (P = possessive)
+const VERBS=[
+ ['sleep','sleeps','sleeping','slept','slept',''],
+ ['play','plays','playing','played','played','football'],
+ ['eat','eats','eating','ate','eaten','pizza'],
+ ['watch','watches','watching','watched','watched','TV'],
+ ['read','reads','reading','read','read','a book'],
+ ['do','does','doing','did','done','P homework'],
+ ['ride','rides','riding','rode','ridden','P bike'],
+ ['swim','swims','swimming','swam','swum',''],
+ ['start','starts','starting','started','started','school'],
+ ['leave','leaves','leaving','left','left','home']];
+const TIMES=[
+ {k:'usually',lv:'A1',lab:'usually',t:'present simple',adv:'usually',m:'It is a habit. It happens again and again.',m2:'Use it for routines and facts: every day, usually, always, never.'},
+ {k:'everyday',lv:'A1',lab:'every day',t:'present simple',end:'every day',m:'It is a habit. It happens again and again.',m2:'He, she, it: the verb gets -s (sleeps, watches). In questions and negatives: does / doesn\'t.'},
+ {k:'now',lv:'A1',lab:'now',t:'present continuous',end:'now',m:'It is happening right now, while I am speaking. It will stop.',m2:'am / is / are + -ing.'},
+ {k:'moment',lv:'A1',lab:'at the moment',t:'present continuous',end:'at the moment',m:'It is happening around now. It is not forever.',m2:'am / is / are + -ing.'},
+ {k:'yesterday',lv:'A2',lab:'yesterday',t:'past simple',end:'yesterday',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'ago',lv:'A2',lab:'two days ago',t:'past simple',end:'two days ago',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'lastweek',lv:'A2',lab:'last week',t:'past simple',end:'last week',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'lastnight',lv:'A2',lab:'last night',t:'past simple',end:'last night',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'called',lv:'B1',lab:'when you called',t:'past continuous',end:'when you called',m:'It was in progress at that moment in the past. The call interrupted it.',m2:'was / were + -ing.'},
+ {k:'noon',lv:'B1',lab:'yesterday at 12 o\'clock',t:'past continuous',end:'yesterday at 12 o\'clock',m:'It was in progress at that exact time in the past. It started before 12 and went on after 12.',m2:'was / were + -ing.'},
+ {k:'will',lv:'B1',lab:'tomorrow',sub:'I decide now',t:'will',end:'tomorrow',m:'I am deciding now, at this moment, or I am promising or offering.',m2:'will + base verb. The same for every person.'},
+ {k:'going',lv:'A2',lab:'tomorrow',sub:'it is my plan',t:'going to',end:'tomorrow',m:'I decided before. It is my plan or intention.',m2:'am / is / are going to + base verb.'},
+ {k:'just',lv:'B1',yet:1,lab:'just',t:'present perfect',adv:'just',m:'It happened a very short time ago. The news is fresh.',m2:'have / has + just + past participle. In negatives we do not use just: we say yet instead.'},
+ {k:'already',lv:'B1',yet:1,lab:'already',sub:'yet',t:'present perfect',adv:'already',m:'It happened before now, and it matters now. We do not say when.',m2:'In negatives and questions, already becomes yet, at the end.'},
+ {k:'for',lv:'B2',lab:'for two hours',t:'present perfect continuous',end:'for two hours',m:'It started in the past and it is still going on now. It has lasted two hours.',m2:'have / has been + -ing.'},
+ {k:'since',lv:'B2',lab:'since 10 o\'clock',t:'present perfect continuous',end:'since 10 o\'clock',m:'It started at 10 o\'clock and it is still going on now.',m2:'since + the starting point (since 10 o\'clock, since Monday). for + how long (for two hours).'}, {k:'for2',lv:'B1',lab:'for two years',t:'present perfect',end:'for two years',m:'It started in the past and it is still true now.',m2:'have / has + past participle. for + how long (for two years).'},
+ {k:'since2',lv:'B1',lab:'since 2020',t:'present perfect',end:'since 2020',m:'It started in 2020 and it is still true now.',m2:'since + the starting point (since 2020, since Monday).'},
+ {k:'arr',lv:'B2',lab:'tomorrow',sub:'it is arranged',t:'present continuous',tn:'present continuous for the future',end:'tomorrow',m:'It is arranged with other people, like a date in your diary.',m2:'am / is / are + -ing + a future time word.'},
+ {k:'tt',lv:'B2',lab:'at 8 tomorrow',sub:'timetable',t:'present simple',tn:'present simple for the future',end:'at 8 tomorrow',m:'It is fixed on a timetable or programme, like a train, a lesson or a match.',m2:'Most common with start, begin, leave, arrive, open and close.'},
+ {k:'story',lv:'B2',lab:'in a story',sub:'So, last night…',t:'present simple',tn:'present simple in a story',pre:'So, last night,',story:1,nov:['start','leave'],m:'In a funny spoken story, past events are told in the present to make them feel alive.',m2:'Only in a chain of events in a funny spoken story or joke. Not in questions, and not with you.'},
+ {k:'before',lv:'B2',lab:'before you arrived',t:'past perfect',end:'before you arrived',m:'It happened earlier than another past moment. First this, then you arrived.',m2:'had + past participle. The same for every person.'},
+ {k:'thistime',lv:'B2',lab:'at this time tomorrow',t:'future continuous',end:'at this time tomorrow',m:'It will be in progress at that moment in the future.',m2:'will be + -ing.'},
+ {k:'byfri',lv:'B2',lab:'by Friday',t:'future perfect',end:'by Friday',m:'It will be finished before that moment in the future.',m2:'will have + past participle.'}];
+const COL={'present simple':'#2563EB','present continuous':'#0E9F9A','past simple':'#DC2626','past continuous':'#B45309','will':'#7C3AED','going to':'#EA580C','present perfect':'#16A34A','present perfect continuous':'#16A34A','past perfect':'#9F1239','future continuous':'#4338CA','future perfect':'#0369A1'};
+const ORDER=['present simple','present continuous','past simple','past continuous','past perfect','present perfect','present perfect continuous','going to','will','future continuous','future perfect'];
+const LEVELS=['A1','A2','B1','B2'];
+const OBJ={I:'me',you:'you',he:'him',she:'her',it:'it',we:'us',they:'them'};
+const ENDS=['a penguin *opens the door','a rubber duck *says hello to OBJ','there *is water everywhere','POSS cat *plays the piano','the fridge *starts to sing','the TV *calls OBJ by name'];
+const MODES=[['pos','Statement'],['neg','Negative'],['q','Question']];
+let st={end:0,lv:(()=>{try{return localStorage.getItem('stc-lv')||'A1'}catch(x){return 'A1'}})(),who:'I',time:'usually',mode:'pos',verb:0,short:false},prev=null;
+const third=w=>w==='he'||w==='she'||w==='it';
+const be=w=>w==='I'?'am':third(w)?'is':'are', was=w=>(w==='I'||third(w))?'was':'were';
+const have=w=>third(w)?'has':'have', doo=w=>third(w)?'does':'do';
+// each item: [word, kind] kind: v=verb part, t=time, ''=other
+function build(){
+ {const T0=TIMES.find(x=>x.k===st.time);if(T0&&T0.story){if(st.mode!=='pos')st.mode='pos';if(st.who==='you')st.who='I'}if(T0&&T0.nov&&T0.nov.includes(VERBS[st.verb][0]))st.verb=0}
+ const w=st.who,V=VERBS[st.verb],T=TIMES.find(x=>x.k===st.time),M=st.mode;
+ const obj=V[5]?V[5].replace('P',POSS[w]).split(' ').map(x=>[x,'']):[];
+ const S=[[M==='q'?w:(w==='I'?'I':w[0].toUpperCase()+w.slice(1)),'']];
+ const subj=[[w,'']];
+ if(T.pre)S[0][0]=w;
+ let pre=T.pre?T.pre.split(' ').map(x=>[x,'t']):[];
+ let end=T.end?T.end.split(' ').map(x=>[x,'t']):[], adv=T.adv?[[T.adv,'t']]:[];
+ let out;const v=x=>[x,'v'],not=[ 'not','v'];
+ const Q=a=>[[a[0].toUpperCase()+a.slice(1),'v']];
+ switch(T.t){
+ case 'present simple':
+  if(T.story)out=[...S,v(third(w)?'gets':'get'),['home',''],['and',''],...ENDS[st.end].replace('OBJ',OBJ[w]).replace('POSS',POSS[w]).split(' ').map(x=>x[0]==='*'?[x.slice(1),'v']:[x,''])];
+  else if(M==='pos')out=[...S,...adv,v(third(w)?V[1]:V[0]),...obj,...end];
+  else if(M==='neg')out=[...S,v(doo(w)),not,...adv,v(V[0]),...obj,...end];
+  else out=[...Q(doo(w)),...subj,...adv,v(V[0]),...obj,...end];break;
+ case 'present continuous':
+  if(M==='q')out=[...Q(be(w)),...subj,v(V[2]),...obj,...end];
+  else out=[...S,v(be(w)),...(M==='neg'?[not]:[]),v(V[2]),...obj,...end];break;
+ case 'past simple':
+  if(M==='pos')out=[...S,v(V[3]),...obj,...end];
+  else if(M==='neg')out=[...S,v('did'),not,v(V[0]),...obj,...end];
+  else out=[...Q('did'),...subj,v(V[0]),...obj,...end];break;
+ case 'past continuous':
+  if(M==='q')out=[...Q(was(w)),...subj,v(V[2]),...obj,...end];
+  else out=[...S,v(was(w)),...(M==='neg'?[not]:[]),v(V[2]),...obj,...end];break;
+ case 'will':
+  if(M==='q')out=[...Q('will'),...subj,v(V[0]),...obj,...end];
+  else out=[...S,v('will'),...(M==='neg'?[not]:[]),v(V[0]),...obj,...end];break;
+ case 'going to':
+  if(M==='q')out=[...Q(be(w)),...subj,v('going'),v('to'),v(V[0]),...obj,...end];
+  else out=[...S,v(be(w)),...(M==='neg'?[not]:[]),v('going'),v('to'),v(V[0]),...obj,...end];break;
+ case 'present perfect':
+  if(M==='pos')out=[...S,v(have(w)),...adv,v(V[4]),...obj,...end];
+  else if(M==='neg')out=[...S,v(have(w)),not,v(V[4]),...obj,...(T.yet?[['yet','t']]:end)];
+  else if(T.k==='just')out=[...Q(have(w)),...subj,...adv,v(V[4]),...obj];
+  else out=[...Q(have(w)),...subj,v(V[4]),...obj,...(T.yet?[['yet','t']]:end)];break;
+ case 'present perfect continuous':
+  if(M==='q')out=[...Q(have(w)),...subj,v('been'),v(V[2]),...obj,...end];
+  else out=[...S,v(have(w)),...(M==='neg'?[not]:[]),v('been'),v(V[2]),...obj,...end];break;
+ case 'past perfect':
+  if(M==='q')out=[...Q('had'),...subj,v(V[4]),...obj,...end];
+  else out=[...S,v('had'),...(M==='neg'?[not]:[]),v(V[4]),...obj,...end];break;
+ case 'future continuous':
+  if(M==='q')out=[...Q('will'),...subj,v('be'),v(V[2]),...obj,...end];
+  else out=[...S,v('will'),...(M==='neg'?[not]:[]),v('be'),v(V[2]),...obj,...end];break;
+ case 'future perfect':
+  if(M==='q')out=[...Q('will'),...subj,v('have'),v(V[4]),...obj,...end];
+  else out=[...S,v('will'),...(M==='neg'?[not]:[]),v('have'),v(V[4]),...obj,...end];break;}
+ if(pre.length){pre[0][0]=M==='q'?pre[0][0]:pre[0][0];out=[...pre,...out];if(out[pre.length][0]!=='I')out[pre.length]=[out[pre.length][0].toLowerCase(),out[pre.length][1]]}
+ if(st.short)out=shorten(out);
+ return {words:out,end:M==='q'?'?':'.',T};
+}
+function shorten(a){
+ const r=[];for(let i=0;i<a.length;i++){const x=a[i],y=a[i+1];
+  if(y&&y[0]==='not'){const l=x[0].toLowerCase(),c=x[0]!==l;
+   const map={do:"don't",does:"doesn't",did:"didn't",is:"isn't",are:"aren't",was:"wasn't",were:"weren't",will:"won't",have:"haven't",has:"hasn't"};
+   if(map[l]){let s=map[l];if(c)s=s[0].toUpperCase()+s.slice(1);r.push([s,'v']);i++;continue}
+   if(l==='am'){r.push(["'m",'v']);r.push(['not','v']);i++;continue}}
+  if(x[1]===''&&y&&y[1]==='v'&&i===0&&!['Do','Does','Did'].includes(y[0])){const pr=x[0],aux=y[0];
+   const m={am:"'m",is:"'s",are:"'re",will:"'ll",have:"'ve",has:"'s"};
+   if(m[aux]&&!(a[i+2]&&a[i+2][0]==='not')){r.push([pr+m[aux],'v']);i++;continue}}
+  r.push(x)}
+ // join I + 'm
+ const o=[];for(const x of r){if(x[0]==="'m"&&o.length){o[o.length-1]=[o[o.length-1][0]+"'m",'v']}else o.push(x)}
+ return o}
+function render(){
+ {const T0=TIMES.find(x=>x.k===st.time),sty=!!(T0&&T0.story);const q=$('mode').querySelector('[data-v=q]'),y=$('who').querySelector('[data-v=you]');if(q)q.disabled=sty;if(y)y.disabled=sty;{const n=$('mode').querySelector('[data-v=neg]');if(n)n.disabled=sty}$('gverb').hidden=sty;$('gstory').hidden=!sty;$('ends').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===st.end)));$('verb').querySelectorAll('button').forEach(x=>x.disabled=!!(T0&&T0.nov&&T0.nov.includes(VERBS[+x.dataset.v][0])))}
+ const b=build(),txt=b.words.map(x=>x[0]).join(' ')+b.end;
+ const old=prev?prev.words.map(x=>x[0].toLowerCase()):null,cnt={};if(old)old.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+ const isNew=b.words.map(x=>{const l=x[0].toLowerCase();if(!old)return false;if(cnt[l]){cnt[l]--;return false}return true});
+ $('sent').innerHTML=b.words.map((x,i)=>'<span class="'+(x[1]||'')+(isNew[i]?' n':'')+'">'+x[0]+'</span>').join(' ')+b.end;
+ $('sent').classList.toggle('long',b.words.length>10);
+ $('tn').textContent=b.T.tn||b.T.t;document.body.style.setProperty('--tc',COL[b.T.t]);$('m1').textContent=b.T.m;$('m2').textContent=b.T.m2.replace(/ -(ing|s)\b/g,' \u2011$1');
+ prev={words:b.words,txt};
+ for(const [id,key] of [['who','who'],['time','time'],['mode','mode'],['verb','verb']])
+  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v)===String(st[key])));
+}
+$('who').innerHTML=WHO.map(w=>'<button data-v="'+w+'">'+w+'</button>').join('');
+function drawTimes(){const L=LEVELS.indexOf(st.lv),ok=t=>LEVELS.indexOf(t.lv)<=L;
+ if(!TIMES.some(t=>t.k===st.time&&ok(t)))st.time=TIMES.find(ok).k;
+ $('time').innerHTML=ORDER.map(n=>{const ts=TIMES.filter(t=>t.t===n&&ok(t));if(!ts.length)return '';
+  return '<div class="trow"><span class="tl" style="--c:'+COL[n]+'">'+n+'</span><div class="chips">'+ts.map(t=>'<button data-v="'+t.k+'" style="--c:'+COL[t.t]+'">'+t.lab+(t.sub?'<small>'+t.sub+'</small>':'')+(t.lv===st.lv&&st.lv!=='A1'?'<i class="nw">new</i>':'')+'</button>').join('')+'</div></div>'}).join('');
+ $('lvt').innerHTML=LEVELS.map(l=>'<button role="tab" aria-selected="'+(l===st.lv)+'" data-v="'+l+'">'+l+'</button>').join('')}
+drawTimes();
+$('lvt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lv=b.dataset.v;try{localStorage.setItem('stc-lv',st.lv)}catch(x){}drawTimes();render()});
+$('mode').innerHTML=MODES.map(m=>'<button data-v="'+m[0]+'">'+m[1]+'</button>').join('');
+$('verb').innerHTML=VERBS.map((v,i)=>'<button data-v="'+i+'">'+v[0]+(v[5]?' '+v[5].replace('P','my'):'')+'</button>').join('');
+for(const [id,key] of [['who','who'],['time','time'],['mode','mode'],['verb','verb']])
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=key==='verb'?+b.dataset.v:b.dataset.v;render()});
+$('ends').innerHTML=ENDS.map((e,i)=>'<button data-v="'+i+'">'+e.replace('*','').replace('OBJ','me').replace('POSS','my')+'</button>').join('');
+$('ends').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.end=+b.dataset.v;render()});
+$('short').addEventListener('change',e=>{st.short=e.target.checked;render()});
+render();
+</script>
+</body>
+</html>
