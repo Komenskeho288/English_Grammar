@@ -38,6 +38,9 @@ h1{margin:0 0 4px;font-size:30px}
 #chg{margin-top:6px;font-size:15px;color:var(--ink);min-height:1.3em}
 #chg b{background:var(--new);padding:0 4px;border-radius:5px}
 .mean{margin-top:14px;text-align:left;background:color-mix(in srgb,var(--tc) 9%,#fff);border:2px solid var(--tc);border-left-width:10px;border-radius:14px;padding:14px 18px}
+.mean{display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:14px;align-items:center}
+#tl{width:100%;height:auto;display:block}
+@media (max-width:560px){.mean{grid-template-columns:1fr}#tl{max-width:300px;margin-top:8px}}
 .mean .tn{display:block;color:var(--tc);font-weight:900;font-size:clamp(24px,4vw,30px);line-height:1.15;margin-bottom:6px;text-transform:uppercase;letter-spacing:.02em}
 .mean p{margin:0;font-size:clamp(19px,2.6vw,22px);line-height:1.4;font-weight:700}
 .mean p+p{margin-top:6px;color:var(--mute);font-size:16px;font-weight:600}
@@ -95,7 +98,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mute)}
   
   
  </div>
- <div class="mean"><span class="tn" id="tn"></span><p id="m1"></p><p id="m2"></p></div>
+ <div class="mean"><div class="mt"><span class="tn" id="tn"></span><p id="m1"></p><p id="m2"></p></div><svg id="tl" viewBox="0 0 240 88" aria-hidden="true"></svg></div>
  <div class="grp g-verb" id="gverb"><label>Verb</label><div class="chips" id="verb"></div></div>
  <div class="grp g-verb" id="gstory" hidden><label>What happens next?</label><div class="chips" id="ends"></div></div>
 </div>
@@ -122,10 +125,10 @@ const TIMES=[
  {k:'everyday',lv:'A1',lab:'every day',t:'present simple',end:'every day',m:'It is a habit. It happens again and again.',m2:'He, she, it: the verb gets -s (sleeps, watches). In questions and negatives: does / doesn\'t.'},
  {k:'now',lv:'A1',lab:'now',t:'present continuous',end:'now',m:'It is happening right now, while I am speaking. It will stop.',m2:'am / is / are + -ing.'},
  {k:'moment',lv:'A1',lab:'at the moment',t:'present continuous',end:'at the moment',m:'It is happening around now. It is not forever.',m2:'am / is / are + -ing.'},
- {k:'yesterday',lv:'A2',lab:'yesterday',t:'past simple',end:'yesterday',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
- {k:'ago',lv:'A2',lab:'two days ago',t:'past simple',end:'two days ago',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
- {k:'lastweek',lv:'A2',lab:'last week',t:'past simple',end:'last week',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
- {k:'lastnight',lv:'A2',lab:'last night',t:'past simple',end:'last night',m:'It happened and finished in the past. We know when.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'yesterday',lv:'A2',lab:'yesterday',t:'past simple',end:'yesterday',m:'One finished event in the past. We know when. It has no connection to now.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'ago',lv:'A2',lab:'two days ago',t:'past simple',end:'two days ago',m:'One finished event in the past. We know when. It has no connection to now.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'lastweek',lv:'A2',lab:'last week',t:'past simple',end:'last week',m:'One finished event in the past. We know when. It has no connection to now.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
+ {k:'lastnight',lv:'A2',lab:'last night',t:'past simple',end:'last night',m:'One finished event in the past. We know when. It has no connection to now.',m2:'In questions and negatives: did / didn\'t + the base verb (Did you sleep? I didn\'t sleep).'},
  {k:'called',lv:'B1',lab:'when you called',t:'past continuous',end:'when you called',m:'It was in progress at that moment in the past. The call interrupted it.',m2:'was / were + -ing.'},
  {k:'noon',lv:'B1',lab:'yesterday at 12 o\'clock',t:'past continuous',end:'yesterday at 12 o\'clock',m:'It was in progress at that exact time in the past. It started before 12 and went on after 12.',m2:'was / were + -ing.'},
  {k:'will',lv:'B1',lab:'tomorrow',sub:'I decide now',t:'will',end:'tomorrow',m:'I am deciding now, at this moment, or I am promising or offering.',m2:'will + base verb. The same for every person.'},
@@ -140,7 +143,7 @@ const TIMES=[
  {k:'story',lv:'B2',lab:'in a story',sub:'So, last night…',t:'present simple',tn:'present simple in a story',pre:'So, last night,',story:1,nov:['start','leave'],m:'In a funny spoken story, past events are told in the present to make them feel alive.',m2:'Only in a chain of events in a funny spoken story or joke. Not in questions, and not with you.'},
  {k:'before',lv:'B2',lab:'before you arrived',t:'past perfect',end:'before you arrived',m:'It happened earlier than another past moment. First this, then you arrived.',m2:'had + past participle. The same for every person.'},
  {k:'thistime',lv:'B2',lab:'at this time tomorrow',t:'future continuous',end:'at this time tomorrow',m:'It will be in progress at that moment in the future.',m2:'will be + -ing.'},
- {k:'byfri',lv:'B2',lab:'by Friday',t:'future perfect',end:'by Friday',m:'It will be finished before that moment in the future.',m2:'will have + past participle.'}];
+ {k:'byfri',lv:'B2',lab:'by Friday',t:'future perfect',end:'by Friday',m:'Friday is the deadline. It will be finished some time before then.',m2:'will have + past participle.'}];
 const COL={'present simple':'#2563EB','present continuous':'#0E9F9A','past simple':'#DC2626','past continuous':'#B45309','will':'#7C3AED','going to':'#EA580C','present perfect':'#16A34A','present perfect continuous':'#16A34A','past perfect':'#9F1239','future continuous':'#4338CA','future perfect':'#0369A1'};
 const ORDER=['present simple','present continuous','past simple','past continuous','past perfect','present perfect','present perfect continuous','going to','will','future continuous','future perfect'];
 const LEVELS=['A1','A2','B1','B2'];
@@ -219,6 +222,34 @@ function shorten(a){
  // join I + 'm
  const o=[];for(const x of r){if(x[0]==="'m"&&o.length){o[o.length-1]=[o[o.length-1][0]+"'m",'v']}else o.push(x)}
  return o}
+
+// Timeline drawing: now at x=120, past left, future right
+const TL={
+ usually:[['X',30],['X',70],['X',110],['X',150],['X',190]],everyday:[['X',30],['X',70],['X',110],['X',150],['X',190]],
+ tt:[['T',185,'timetable 8:00'],['X',185]],story:[['X',40],['X',62],['X',84],['C',84,116],['T',62,'last night']],
+ now:[['B',100,140]],moment:[['B',92,148]],arr:[['D',70],['T',70,'arranged'],['A',70,185],['X',185]],
+ yesterday:[['X',70],['T',70,'yesterday']],ago:[['X',55],['T',55,'two days ago']],lastweek:[['X',40],['T',40,'last week']],lastnight:[['X',80],['T',80,'last night']],
+ called:[['B',30,95],['M',68,'you called']],noon:[['B',30,95],['M',62,'12:00']],
+ before:[['X',35],['A',35,86],['M',90,'you arrived']],
+ just:[['X',106],['C',106,118],['T',106,'just now']],already:[['X',55],['C',55,118],['T',55,'some time']],
+ for2:[['B',40,120],['T',80,'two years']],since2:[['B',40,120],['T',40,'2020']],
+ for:[['B',70,120],['T',95,'two hours']],since:[['B',70,120],['T',70,'10:00']],
+ going:[['D',90],['T',90,'my plan'],['A',90,185],['X',185]],will:[['D',120],['A',120,185],['X',185],['T',185,'tomorrow']],
+ thistime:[['B',160,215],['T',188,'this time tomorrow']],byfri:[['X',170],['L',210,'Friday']]};
+function drawTL(k,c){const ops=TL[k]||[];let g='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker><marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93a8"/></marker></defs>';
+ g+='<line x1="6" y1="56" x2="232" y2="56" stroke="#8a93a8" stroke-width="2" marker-end="url(#ax)"/>';
+ g+='<line x1="120" y1="22" x2="120" y2="66" stroke="#1c2340" stroke-width="2" stroke-dasharray="4 3"/><text x="120" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#1c2340">NOW</text>';
+ g+='<text x="8" y="82" font-size="11" fill="#8a93a8">past</text><text x="232" y="82" text-anchor="end" font-size="11" fill="#8a93a8">future</text>';
+ for(const o of ops){const t=o[0];
+  if(t==='X')g+='<path d="M'+(o[1]-6)+' 50l12 12M'+(o[1]+6)+' 50l-12 12" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>';
+  if(t==='B')g+='<rect x="'+o[1]+'" y="50" width="'+(o[2]-o[1])+'" height="12" rx="6" fill="'+c+'" opacity=".85"/>';
+  if(t==='D')g+='<circle cx="'+o[1]+'" cy="56" r="5" fill="#fff" stroke="'+c+'" stroke-width="2.5"/>';
+  if(t==='A')g+='<path d="M'+o[1]+' 48Q'+((o[1]+o[2])/2)+' 18 '+(o[2]-2)+' 46" fill="none" stroke="'+c+'" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah)"/>';
+  if(t==='C')g+='<path d="M'+o[1]+' 48Q'+((o[1]+o[2])/2)+' 28 '+o[2]+' 46" fill="none" stroke="'+c+'" stroke-width="2.5" marker-end="url(#ah)"/>';
+  if(t==='T')g+='<text x="'+o[1]+'" y="'+(ops.some(x=>x[0]==='A'||x[0]==='C')?12:40)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+c+'">'+o[2]+'</text>';
+  if(t==='L')g+='<line x1="'+o[1]+'" y1="26" x2="'+o[1]+'" y2="66" stroke="'+c+'" stroke-width="3"/><text x="'+(o[1]+6)+'" y="20" text-anchor="end" font-size="11" font-weight="800" fill="'+c+'">deadline: '+o[2]+'</text>';
+  if(t==='M')g+='<line x1="'+o[1]+'" y1="40" x2="'+o[1]+'" y2="68" stroke="#1c2340" stroke-width="2.5"/><text x="'+o[1]+'" y="'+(ops.some(x=>x[0]==='A')?12:34)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2340">'+o[2]+'</text>'}
+ $('tl').innerHTML=g}
 function render(){
  {const T0=TIMES.find(x=>x.k===st.time),sty=!!(T0&&T0.story);const q=$('mode').querySelector('[data-v=q]'),y=$('who').querySelector('[data-v=you]');if(q)q.disabled=sty;if(y)y.disabled=sty;{const n=$('mode').querySelector('[data-v=neg]');if(n)n.disabled=sty}$('gverb').hidden=sty;$('gstory').hidden=!sty;$('ends').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===st.end)));$('verb').querySelectorAll('button').forEach(x=>x.disabled=!!(T0&&T0.nov&&T0.nov.includes(VERBS[+x.dataset.v][0])))}
  const b=build(),txt=b.words.map(x=>x[0]).join(' ')+b.end;
@@ -226,7 +257,7 @@ function render(){
  const isNew=b.words.map(x=>{const l=x[0].toLowerCase();if(!old)return false;if(cnt[l]){cnt[l]--;return false}return true});
  $('sent').innerHTML=b.words.map((x,i)=>'<span class="'+(x[1]||'')+(isNew[i]?' n':'')+'">'+x[0]+'</span>').join(' ')+b.end;
  $('sent').classList.toggle('long',b.words.length>10);
- $('tn').textContent=b.T.tn||b.T.t;document.body.style.setProperty('--tc',COL[b.T.t]);$('m1').textContent=b.T.m;$('m2').textContent=b.T.m2.replace(/ -(ing|s)\b/g,' \u2011$1');
+ $('tn').textContent=b.T.tn||b.T.t;drawTL(b.T.k,COL[b.T.t]);document.body.style.setProperty('--tc',COL[b.T.t]);$('m1').textContent=b.T.m;$('m2').textContent=b.T.m2.replace(/ -(ing|s)\b/g,' \u2011$1');
  prev={words:b.words,txt};
  for(const [id,key] of [['who','who'],['time','time'],['mode','mode'],['verb','verb']])
   $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v)===String(st[key])));
