@@ -12,7 +12,7 @@ body{margin:0;font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:va
 nav.sub{display:flex;gap:6px;margin-bottom:14px}
 nav.sub a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);font-weight:700;font-size:15px}
 nav.sub a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-h1{margin:0 0 4px;font-size:30px}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,40px);line-height:1.1}
 .lead{margin:0 0 18px;color:var(--mute);font-size:17px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
 .grp{margin-bottom:14px}
@@ -64,8 +64,8 @@ footer{margin-top:22px;font-size:13px;color:var(--mute)}
  .wrap{max-width:1280px;padding:12px 20px 16px}
  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-bottom:10px}
  header.top nav.sub{margin:0;order:2;flex-basis:100%}
- header.top h1{font-size:26px;display:inline;margin-right:12px}
- header.top .lead{display:inline;margin:0;font-size:15px}
+ header.top h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px}
+ header.top .lead{margin:0;font-size:17px}
  .card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"lvt who" "time mode" "time stage" "time mean" "time verb";grid-template-rows:auto auto auto auto 1fr;column-gap:26px;align-content:start;padding:12px 18px 16px}
  .lvt{grid-area:lvt;margin:0 0 10px}.g-who{grid-area:who;margin-bottom:8px}.g-time{grid-area:time;margin:0}
  .row2{grid-area:mode;margin-bottom:8px}.stage{grid-area:stage;margin:0}.mean{grid-area:mean;margin-top:10px}.g-verb{grid-area:verb;margin:10px 0 0}
@@ -78,6 +78,12 @@ footer{margin-top:22px;font-size:13px;color:var(--mute)}
  footer{display:none}
 }
 @media (prefers-reduced-motion:reduce){#sent .n{animation:none;background:var(--new)}}
+
+/* Coloured top band (the shared tab bar keeps it in the puzzle colour). Set here too so the page
+   opens with the band already in place, without a jump. */
+@media (min-width:700px){body{background-image:linear-gradient(#9B4DFF,#9B4DFF);background-size:100% 250px;background-repeat:no-repeat}
+ header.top .lead{padding-bottom:124px}}
+header.top h1,header.top .lead{color:#fff}
 </style>
 <script src="https://komenskeho288.github.io/tabs.js" defer></script>
 </head>

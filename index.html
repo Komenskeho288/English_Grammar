@@ -106,6 +106,12 @@ ol.rev .en{font-weight:500}ol.rev .cz2{color:var(--mute);font-size:14px;display:
 .sets .blk .set{border:0;border-top:1px solid var(--line);border-radius:0}
 .sets .grp{position:static}
 nav.subnav{display:flex;gap:6px;margin-bottom:12px}nav.subnav a{padding:7px 14px;border-radius:999px;text-decoration:none;color:#1c2340;background:#fff;border:1px solid #dfe3ec;font-weight:700;font-size:15px}nav.subnav a.on{background:#1c2340;color:#fff;border-color:#1c2340}
+
+/* Coloured top band (the shared tab bar keeps it in the puzzle colour). Set here too so the page
+   opens with the band already in place, without a jump. */
+@media (min-width:700px){body{background-image:linear-gradient(#9B4DFF,#9B4DFF);background-size:100% 250px;background-repeat:no-repeat}
+ .wrap>h1+p.sub{padding-bottom:83px}}
+.wrap>h1,.wrap>h1+p.sub{color:#fff}
 </style>
 <script src="https://komenskeho288.github.io/tabs.js" defer></script>
 </head>
