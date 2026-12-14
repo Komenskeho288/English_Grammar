@@ -79,10 +79,13 @@ footer{margin-top:22px;font-size:13px;color:var(--mute)}
 }
 @media (prefers-reduced-motion:reduce){#sent .n{animation:none;background:var(--new)}}
 
+/* Title lined up with Build the Sentence (same column and space above). */
+header.top{box-sizing:border-box;width:min(1120px,100vw);margin-left:calc(50% - min(1120px,100vw) / 2);padding:calc(clamp(20px,4vw,48px) - 22px) max(4vw,14px) 0}
+@media (min-width:1000px){header.top{padding-top:calc(clamp(20px,4vw,48px) - 12px)}}
 /* Coloured top band (the shared tab bar keeps it in the puzzle colour). Set here too so the page
    opens with the band already in place, without a jump. */
 @media (min-width:700px){body{background-image:linear-gradient(#9B4DFF,#9B4DFF);background-size:100% 250px;background-repeat:no-repeat}
- header.top .lead{padding-bottom:124px}}
+ header.top .lead{padding-bottom:88px}}
 header.top h1,header.top .lead{color:#fff}
 </style>
 <script src="https://komenskeho288.github.io/tabs.js" defer></script>
