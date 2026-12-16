@@ -105,6 +105,26 @@ Mám modré oči. = I have got blue eyes .
 Nemáme čas. = We haven't got time .
 Máš tužku? Ne, nemám. = Have you got a pencil ? No , I haven't .
 Ten pes má krátký ocas. = The dog has got a short tail .
+Ona má dlouhé blond vlasy. = She has{have|is|does} got long blonde hair .
+Mám krátké kudrnaté vlasy. = I have{has|am|do} got short curly hair .
+Můj bratr má vlnité vlasy. = My brother has{have|is|does} got wavy hair .
+Máš modré oči? = Have{Has|Are|Do} you got blue eyes ?
+Máš modré oči? Ano, mám. = Have you got blue eyes ? Yes , I have{has|am|got} .
+Máš blond vlasy? Ne, nemám. = Have you got blonde hair ? No , I haven't{hasn't|am not|isn't} .
+Má Lily rovné vlasy? = Has{Have|Is|Does} Lily got straight hair ?
+Má Lily rovné vlasy? Ne, nemá. Má kudrnaté vlasy. = Has Lily got straight hair ? No , she hasn't{haven't|isn't|doesn't} . She has{have|is|does} got curly hair .
+Jak ona vypadá? = What does{do|is|has} she look{looks|looking|looked} like ?
+Ona má zelené oči a vlnité vlasy. = She has got green eyes and wavy hair .
+Moji rodiče mají hnědé oči. = My parents have{has|are|do} got brown eyes .
+Nemáme blond vlasy. = We haven't{hasn't|aren't|don't} got blonde hair .
+Můj dědeček má šedé vlasy. = My grandfather has got grey hair .
+Máš nějaké kamarády? Ano, mám. = Have you got any friends ? Yes , I have .
+Jak se jmenuje? Jmenuje se Emma. = What is her{his|she|their} name ? Her name is Emma .
+On má nové brusle. = He has{have|is|does} got new skates .
+Mají Tom a Ben kudrnaté vlasy? = Have Tom and Ben got curly hair ?
+Moje sestra má krátké blond vlasy. = My sister has got short blonde hair .
+Ten pes má velké hnědé oči. = The dog has got big brown eyes .
+Mám pohmožděný loket. = My elbow is{are|has|have} bruised .
 
 ## A1-04 | position of adjectives: a big red car | Level 1, Unit 3
 Mám velkého černého psa. = I have got a big{black|bigger|bag} black{dog|big|blacks} dog{black} .
