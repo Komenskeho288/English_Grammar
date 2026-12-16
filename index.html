@@ -161,10 +161,10 @@ nav.subnav{display:flex;gap:6px;margin-bottom:12px}nav.subnav a{padding:7px 14px
 </div>
 <script src="engine.js"></script>
 <script>
-(function(){const files=['a1','a2','b1','b2'].map(l=>'sets/'+l+'.txt').concat(['words.txt']);
+(function(){const files=['l0','a1','a2','b1','b2'].map(l=>'sets/'+l+'.txt').concat(['words.txt']);
 const v='?v='+Date.now();
 Promise.all(files.map(f=>fetch(f+v,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(f);return r.text()}))).then(tx=>{
- ['set-a1','set-a2','set-b1','set-b2','words'].forEach((id,i)=>{const s=document.createElement('script');s.type='text/plain';s.id=id;s.textContent=tx[i];document.body.appendChild(s)});
+ ['set-l0','set-a1','set-a2','set-b1','set-b2','words'].forEach((id,i)=>{const s=document.createElement('script');s.type='text/plain';s.id=id;s.textContent=tx[i];document.body.appendChild(s)});
  const s=document.createElement('script');s.src='app.js';document.body.appendChild(s);
 }).catch(err=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:1rem;background:#fee">Could not load '+err.message+'. Please reload the page.</p>')});
 })();
