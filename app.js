@@ -1,6 +1,6 @@
 
 {
-const N={L0:4,A1:4,A2:4,B1:4,B2:4};
+const N={A1:4,A2:4,B1:4,B2:4};
 BTS.learnWords(document.getElementById('words').textContent);const LV={};for(const k in N)LV[k]=BTS.parseText(document.getElementById('set-'+k.toLowerCase()).textContent);
 BTS.learn(Object.values(LV).flat());
 const $=id=>document.getElementById(id);
@@ -16,7 +16,6 @@ const FB={word:['Correct!','Yes!','Right!','Good!','Nice!',"That's it!"],
  low:['Keep going!',"Don't give up!","You'll get the next one!",'Practice makes perfect!','Every mistake helps you learn!'],
  time:['Time is up! The grey words are the answers.','Out of time! Check the grey words.','Time is up, but keep going!'],
  end:[[90,'Amazing work!'],[70,'Great job!'],[50,'Good effort!'],[0,"Keep practising, you'll get better!"]]};
-const LBL=k=>k==='L0'?'Level 0':k;
 const num=id=>id.replace(/^[A-Z]\d-0?/,'');
 
 let level=store.get('bts-level');if(!LV[level])level='A1';
@@ -27,7 +26,7 @@ let list=[],idx=0,state=[],active=-1,elapsed=0,tick=null,paused=false,firstTry=0
 function pool(){return LV[level].filter(s=>chosen.has(s.id)).flatMap(st=>st.s.map(s=>({...s,set:st})))}
 function saveSel(){store.set('bts-sel-'+level,JSON.stringify([...chosen]))}
 function drawSetup(){
- $('lv').innerHTML=Object.keys(LV).map(k=>{const n=LV[k].reduce((a,s)=>a+s.s.length,0);return '<button aria-pressed="'+(k===level)+'" data-k="'+k+'">'+LBL(k)+'<small>'+LV[k].length+(LV[k].length===1?' set · ':' sets · ')+N[k]+' options</small></button>'}).join('');
+ $('lv').innerHTML=Object.keys(LV).map(k=>{const n=LV[k].reduce((a,s)=>a+s.s.length,0);return '<button aria-pressed="'+(k===level)+'" data-k="'+k+'">'+k+'<small>'+LV[k].length+(LV[k].length===1?' set · ':' sets · ')+N[k]+' options</small></button>'}).join('');
  const uk=st=>{const m=/Level (\d+), Unit (\d+)/.exec(st.course||'');return m?(+m[1])*100+(+m[2]):9999};
  const sets=LV[level].map((st,i)=>({st,i})).sort((x,y)=>uk(x.st)-uk(y.st)||x.i-y.i).map(x=>x.st);
  const row=(st,i)=>'<label class="set"><input type="checkbox" data-id="'+esc(st.id)+'"'+(chosen.has(st.id)?' checked':'')+'><span class="num">'+(i+1)+'</span><span>'+esc(st.title)+(st.s.length!==30?'<small>'+st.s.length+' sentences</small>':'')+'</span></label>';
@@ -35,7 +34,7 @@ function drawSetup(){
  const p=pool().length;$('nset').max=Math.max(1,p);$('nset').value=Math.min(want,p);$('nset').disabled=!p;showN();
  $('selinfo').textContent=chosen.size+' of '+sets.length+' sets chosen · '+p+' sentences';
  $('go').disabled=!p;$('tset').value=limit;$('tsetv').textContent=limit+' s';
- const b=store.get('bts-best-'+level);$('best').textContent=b?'Your best at '+LBL(level)+': '+b+'%':''}
+ const b=store.get('bts-best-'+level);$('best').textContent=b?'Your best at '+level+': '+b+'%':''}
 function showSetup(){$('setup').hidden=false;$('play').hidden=true;$('done').hidden=true;drawSetup()}
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=b.dataset.k;store.set('bts-level',level);
  chosen=new Set(JSON.parse(store.get('bts-sel-'+level)||'null')||LV[level].map(s=>s.id));drawSetup()});
@@ -49,7 +48,7 @@ $('nset').addEventListener('input',e=>{want=+e.target.value;store.set('bts-count
 $('tset').addEventListener('input',e=>{limit=+e.target.value;$('tsetv').textContent=limit+' s';store.set('bts-time',limit)});
 
 function start(){const p=shuffle(pool());if(!p.length)return;list=p.slice(0,want);idx=0;firstTry=0;totalWords=0;inTime=0;log=[];
- $('lvtag').textContent=LBL(level);$('setup').hidden=true;$('done').hidden=true;$('play').hidden=false;load()}
+ $('lvtag').textContent=level;$('setup').hidden=true;$('done').hidden=true;$('play').hidden=false;load()}
 $('go').addEventListener('click',start);$('again').addEventListener('click',start);$('change').addEventListener('click',showSetup);
 
 function load(){const s=list[idx];

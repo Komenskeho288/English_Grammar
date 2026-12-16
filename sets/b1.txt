@@ -105,6 +105,26 @@ Na co ses díval? = What were{was|did|are} you looking{look} at ?
 Sněžilo, když jsme se probudili. = It was{were|is|snowed} snowing{snow|snowed} when we woke up .
 Vy jste se neučili? = Weren't{Wasn't|Didn't|Aren't} you studying{study} ?
 V tu dobu jsem bydlel v Ostravě. = At that time I was{were|am|lived} living{live|lived} in Ostrava .
+Co jsi dělal? = What were{was|did|are} you doing{do|did|done} ?
+Nakupoval jsem s kamarády. = I was{were|am|did} shopping{shop|shops|shopped} with my friends .
+Co dělala tvoje kamarádka včera večer? = What was{were|did|is} your friend doing last night ?
+Četla knihu. = She was reading{read|reads|to read} a book .
+Upravoval jsem svůj vlog. = I was editing{edit|edits|edited} my vlog .
+Trávili jsme čas s kamarády v parku. = We were hanging{hang|hangs|hung} out with friends in the park .
+Měli jsme skupinový chat. = We were having{have|has|had} a group chat .
+Hrál na foukací harmoniku. = He was playing{play|plays|played} the harmonica .
+Dívali se na balet. = They were watching{watch|watches|watched} a ballet .
+Aktualizovala svůj blog. = She was updating{update|updates|updated} her blog .
+Neplavali jsme. = We weren't{wasn't|aren't|didn't} swimming .
+Díval ses na film? = Were{Was|Are|Did} you watching a film ?
+Díval ses na film? Ano, díval. = Were you watching a film ? Yes , I was{were|am|did} .
+Měl Tom lekci karate? = Was{Were|Is|Did} Tom having a karate lesson ?
+Měl Tom lekci karate? Ne, neměl. = Was Tom having a karate lesson ? No , he wasn't{weren't|isn't|didn't} .
+Psala zprávu. = She was writing{write|writes|wrote} a message .
+Co dělali tvoji rodiče? = What were your parents doing ?
+Dívali se na vystoupení. = They were watching a performance .
+Tančila jsem s kamarádkou. = I was dancing{dance|dances|danced} with my friend .
+Pršelo. = It was raining{rain|rains|rained} .
 
 ## B1-04 | past simple or past continuous | Level 3, Unit 3, Level 4, Unit 1
 Když zazvonil telefon, sprchoval jsem se. = I was{am|were} having{have} a shower when the phone rang{was ringing|rings|ringed|rung} .
@@ -297,6 +317,20 @@ Nikdy jsme neměli psa. = We have{has|are} never had{have|haded} a dog .
 Zpíval jsi někdy na pódiu? = Have{Did|Has} you ever sung{sang|sing|singed} on a stage ?
 Nikdy jsem nespal ve stanu. = I have{has|am} never slept{sleep|sleeped} in a tent .
 Vyhrál jsi někdy cenu? = Have{Did|Has|Do} you ever won{win|winned} a prize ?
+Byl jsi někdy v Africe? = Have{Has|Did|Were} you ever been to Africa ?
+Byl jsi někdy v Africe? Ano, byl. = Have you ever been to Africa ? Yes , I have{has|am|are} .
+Ne, nikdy jsem nebyl v Africe. = No , I have never been{was|went|be} to Africa .
+Byla někdy v Asii? = Has{Have|Did|Is} she ever been to Asia ?
+Byla někdy v Asii? Ne, nebyla. = Has she ever been to Asia ? No , she hasn't{haven't|isn't|aren't} .
+Vylezl jsi někdy na horu? = Have you ever climbed{climb|climbs|climbing} a mountain ?
+Viděl jsi někdy velrybu? = Have you ever seen{saw|see|sees} a whale ?
+Nikdy jsem neviděl žraloka. = I have never seen a shark .
+Byli v Severní Americe. = They have been to North America .
+Nikdy jsme nebyli v Jižní Americe. = We have never been to South America .
+Byl tvůj táta někdy v Austrálii? = Has your dad ever been to Australia ?
+Byl tvůj táta někdy v Austrálii? Ano, byl. = Has your dad ever been to Australia ? Yes , he has{have|is|did} .
+Nikdy jsem nejel na velbloudovi. = I have never ridden{rode|ride|rides} a camel .
+Byl jsi někdy v Antarktidě? = Have you ever been to Antarctica ?
 
 ## B1-10 | present perfect with just, already, yet | Level 4, Unit 2
 Právě jsem dojedl. = I have{has|am} just finished{finish|finishing} my lunch .
@@ -329,6 +363,12 @@ Právě jsem poslal e-mail. = I have{has|am} just sent{send|sended} the email .
 Už jsme to slyšeli. = We have{has|are} already heard{hear|heared} that .
 Ještě nepřišli. = They haven't{hasn't|didn't|aren't} arrived{arrive|arriving} yet{already|just|still|jet} .
 Pes právě snědl můj sendvič! = The dog has{have|is|did} just eaten{ate|eat|eated|eating} my sandwich !
+Co se stalo? = What has{have|is|did} happened{happen|happens|happening} ?
+Byl jsem nakupovat. = I have{has|am|did} been to the shops .
+Snědl všechny burgery. = He has{have|is|did} eaten{ate|eat|eats} all the burgers .
+Vypila všechny limonády. = She has drunk{drank|drink|drinks} all the fizzy drinks .
+Zvířata utekla ze zoo. = The animals have{has|are|did} escaped from the zoo .
+Objednali jsme pizzu k obědu. = We have ordered a pizza for lunch .
 
 ## B1-11 | present perfect with for and since | Level 4, Unit 2
 Bydlím tady pět let. = I have{has} lived{live} here for{since|from|during|ago} five years .
